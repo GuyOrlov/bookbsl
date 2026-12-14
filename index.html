@@ -953,23 +953,218 @@ h1 span{color:var(--blue,var(--bookbsl-blue))}
 <header class="top"><div class="shell topin"><a class="brand" href="./"><span class="brandmark">BSL</span><span>Book<b>BSL</b><small class="brandSub">A cSeeker service</small></span></a><nav class="topnav" aria-label="Main navigation"><a href="./#guides">Guides</a><a href="bsl-interpreter-cost.html">Pricing</a><a href="awareness.html">Access preparation</a><a href="data.html">Data</a><a href="law.html">Laws</a><a class="header-cta navCta" href="./#checker"><span class="desktopCtaText">Start booking</span><span class="mobileCtaText">Start booking</span></a></nav></div></header>
 <main id="main">
 <!-- homepage-order: conversion-first -->
-<section class="hero"><div class="shell heroGrid"><div class="heroCopy"><span class="kicker">BSL interpreter booking · UK-wide</span><h1>Need a BSL interpreter? <span>Start here.</span></h1><p class="heroSupport">Prepare your BSL interpreter enquiry in about 2 minutes.</p><p class="lead"><strong>You do not need to know what an interpreting agency needs.</strong> BookBSL asks the right questions, organises your details and prepares a clear enquiry for cSeeker to review suitable support, availability and a quote.</p><div class="actions"><a class="btn primary" href="#checker" data-track="checklist_start_click">Start the free booking checklist →</a><a class="btn" href="mailto:bookings@cseeker.co.uk?subject=BookBSL%20direct%20booking%20enquiry&body=Hello%20cSeeker%2C%0A%0AI%20know%20what%20communication%20support%20I%20need%20and%20would%20like%20to%20check%20availability%20and%20request%20a%20quote.%0A%0ABOOKING%20DETAILS%0ASupport%20needed%3A%0ADate%3A%0AStart%20time%3A%0AFinish%20time%3A%0AVenue%20/%20online%20platform%3A%0ANumber%20of%20Deaf%20people%20needing%20support%3A%0ACommunication%20preference%20confirmed%3A%20Yes%20/%20No%20/%20Not%20sure%0ARecording%2C%20photography%20or%20livestream%3A%20Yes%20/%20No%20/%20Not%20sure%0APreparation%20information%20available%3A%20Yes%20/%20Some%20/%20Not%20yet%0AOther%20useful%20information%3A%0A%0APlease%20advise%20on%20availability%2C%20the%20recommended%20number%20of%20professionals%20and%20the%20quote.%0A%0AThank%20you" data-track="direct_enquiry">I know what I need → Request a quote</a></div><p class="micro">Free · No account · No payment · BookBSL is a cSeeker service.</p></div><aside class="heroCard heroStart" aria-labelledby="heroStartTitle"><div class="eyebrow">Start your booking</div><h2 id="heroStartTitle">What do you need support for?</h2><p>Choose one and we’ll guide you through the useful booking details.</p><div class="heroChoices" role="group" aria-label="Choose booking type"><button type="button" class="heroChoice" data-booking-type="Event or conference">Event or conference</button><button type="button" class="heroChoice" data-booking-type="Workplace meeting">Workplace meeting</button><button type="button" class="heroChoice" data-booking-type="Appointment">Appointment</button><button type="button" class="heroChoice" data-booking-type="Training or education">Training or education</button><button type="button" class="heroChoice" data-booking-type="Legal or official">Legal or official</button><button type="button" class="heroChoice" data-booking-type="Other">Other</button></div><p class="heroStartNote">About 2 minutes · 9 simple questions · UK-wide enquiries</p></aside></div></section><section class="heroTrust" aria-label="BookBSL trust information"><div class="shell heroTrustGrid"><span><strong>Operated by cSeeker Ltd</strong><small>UK company no. 08924049</small></span><span><strong>UK-wide</strong><small>Onsite, online and hybrid enquiries</small></span><span><strong>Built for first-time bookers</strong><small>No BSL booking experience needed</small></span><span><strong>Free to enquire</strong><small>No account or payment to start</small></span></div></section>
+<style>#bookbslAnalyticsBanner{position:static!important;margin:16px auto!important;width:min(95%,1092px)!important}</style>
+<section id="checker" aria-label="BSL interpreter enquiry" style="scroll-margin-top:100px;background:#f3f7fa;padding:0">
+<noscript>Enable JavaScript or <a href="https://cseeker.co.uk/contact-us/">contact cSeeker for a quote</a>.</noscript>
+</section>
+<template id="bookingUI">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+article{color:#102a43;font:17px/1.5 system-ui,sans-serif;max-width:1140px;margin:auto;padding:34px 24px 54px;--ink:#006b60}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.04em}h2{font-size:26px;line-height:1.2;letter-spacing:-.025em;scroll-margin-top:115px}
+p,small{color:#425971}small{display:block;font-size:15px;font-weight:400}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:24px;align-items:start;margin-top:24px}
+form,details{background:white;padding:28px;border:1px solid #d4dfe6;border-radius:18px;box-shadow:0 6px 24px #19354d08}
+aside{position:sticky;top:100px;max-height:calc(100vh - 115px);overflow:auto}
+summary{font-weight:750;font-size:20px;cursor:pointer}
+ol{display:flex;gap:8px;padding:0;margin:0 0 24px;list-style:none}
+li{flex:1;border-top:5px solid #dbe4eb;padding-top:7px;color:#506478;font-size:14px}
+.done{border-color:var(--ink);color:var(--ink)}[aria-current]{font-weight:800}
+fieldset{min-width:0;border:0;padding:0;margin:18px 0}
+legend,label{padding:0;font-weight:650;display:block}
+.grid,.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0}
+.pick{display:flex;align-items:center;gap:10px;border:1px solid #899eae;padding:11px 13px;cursor:pointer;border-radius:11px;min-height:54px;font-size:16px}
+.pick:hover{border-color:var(--ink)}.pick:has(:checked){background:#e6f7f4;box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);color:#00564e}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{border:1px solid #8298aa;border-radius:9px;padding:11px;margin:6px 0 12px;width:100%;min-width:0;background:white}
+textarea{resize:vertical;display:block}
+.pick input{width:20px;height:20px;flex:none;accent-color:var(--ink);margin:0}
+button{border:none;background:none;text-decoration:underline;color:var(--ink);padding:10px 0;font-weight:700;cursor:pointer}
+a{color:var(--ink);overflow-wrap:anywhere}
+nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{margin-top:20px}.primary{background:var(--ink);color:white;padding:14px 24px;border-radius:11px;min-height:54px;text-decoration:none;margin-left:auto}.primary:hover{background:#004e47}
+.row,.slot{padding:13px 0;border-bottom:1px solid #dbe4eb;overflow-wrap:anywhere;white-space:pre-line}
+.line button{padding:4px;font-size:15px}
+.note{padding:16px;background:#e6f7f4;border-radius:12px;margin-top:20px;font-size:16px}
+:focus-visible{outline:3px solid #245cce;outline-offset:3px}
+[role=alert]{color:#a32222;font-weight:bold}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}aside{position:static;max-height:none;overflow:visible}article{padding:24px 14px}form,details{padding:18px}li{font-size:13px}.times{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.grid{grid-template-columns:1fr;gap:8px}.pick{min-height:50px}ol{gap:4px}li{font-size:12px}h2{font-size:23px}.primary{padding:13px}}
+</style>
+<article>
+<h1>Request a BSL interpreter</h1>
+<p>Get a free quote from cSeeker for in-person or online support anywhere in the UK.</p>
+<div class="layout">
+<form novalidate>
+<ol><li>1. Booking</li><li>2. When &amp; where</li><li>3. Support</li><li>4. Review</li></ol>
+<div class="panel">
+<h2 tabindex="-1">What are you booking?</h2>
+<p>Choose the closest match.</p>
+<div id="types"></div>
+<label>What’s it about? <small>Optional. Leave out confidential details.</small>
+<textarea name="topic" rows="2" maxlength="240" placeholder="For example, a staff meeting about new working hours"></textarea></label>
+</div>
+<div class="panel" hidden>
+<h2 tabindex="-1">When and where?</h2>
+<div id="formats"></div>
+<label id="place">Venue, town or postcode<input name="venue" maxlength="120" placeholder="Leave blank if unknown"></label>
+<label id="remote">Online platform<input name="platform" maxlength="80" placeholder="Zoom, Teams or another platform"></label>
+<p>Use UK time. Leave any unconfirmed dates or times blank.</p>
+<div id="sessions"></div>
+<button type="button" id="add">+ Add another date</button>
+<label>Repeating sessions (optional)<input name="repeat" maxlength="120" placeholder="Every Tuesday for 6 weeks"></label>
+</div>
+<div class="panel" hidden>
+<h2 tabindex="-1">What support is needed?</h2>
+<p>Ask the person what they prefer. cSeeker can advise on the team size.</p>
+<div id="support"></div>
+<label>Preparation and other details (optional)<textarea name="notes" maxlength="360" rows="3" placeholder="For example, slides available or a break at noon"></textarea></label>
+</div>
+<div class="panel" hidden>
+<h2 tabindex="-1">Review your enquiry</h2>
+<div id="review"></div>
+<h3>Your contact details</h3>
+<label>Full name<input required name="person" autocomplete="name" maxlength="90"></label>
+<label>Organisation (optional)<input name="org" autocomplete="organization" maxlength="100"></label>
+<label>Email address<input required type="email" name="reply" autocomplete="email" maxlength="150"></label>
+<p>Open the draft and press Send in your email app. This requests a quote and does not confirm a booking.</p>
+<small>Your details stay on this page until you copy them or open your email app. <a href="privacy.html" target="_blank" rel="noopener">Privacy information</a></small>
+</div>
+<div role="alert"></div>
+<nav><button id="back" type="button">← Back</button><button class="primary">Continue →</button></nav>
+<div id="fallback" hidden>
+<div class="note"><b>No email app?</b> <button type="button" id="copy">Copy enquiry</button> and paste it into <a href="https://cseeker.co.uk/contact-us/" target="_blank" rel="noopener">cSeeker’s contact form</a> or email bookings@cseeker.co.uk.
+<div role="status"></div><textarea aria-label="Enquiry text" rows="8" readonly hidden></textarea></div>
+</div>
+</form>
+<aside><details open><summary>Your booking summary</summary><div id="brief"></div></details>
+<div class="note"><b>What happens next?</b><p>Once you send your enquiry, cSeeker will check availability and recommend suitable support. You decide whether to accept the quote.</p>
+<a href="mailto:bookings@cseeker.co.uk">bookings@cseeker.co.uk</a></div></aside>
+</div>
+</article>
+</template>
+<script>
+(()=>{
+const root=document.getElementById('checker').attachShadow({mode:'open'});
+document.addEventListener('DOMContentLoaded',()=>{
+ const banner=document.getElementById('bookbslAnalyticsBanner');
+ if(banner)document.getElementById('checker').after(banner);
+});
+root.append(document.getElementById('bookingUI').content.cloneNode(true));
+const $=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s)), form=$('form');
+const COUNTER='https://countapi.mileshilliard.com/api/v1';
+const counterKeys={visits:'bookbsl-guyorlov-202609-visits',starts:'bookbsl-guyorlov-202609-starts',finishes:'bookbsl-guyorlov-202609-finishes',quotes:'bookbsl-guyorlov-202609-quotes'};
+function track(name,props={}){try{if(window.BookBSLAnalyticsConsent?.status()!=='granted')return;if(typeof window.gtag==='function')window.gtag('event',name,props);if(typeof window.plausible==='function')window.plausible(name,{props})}catch(e){}}
+async function counterHit(type){try{const r=await fetch(`${COUNTER}/hit/${counterKeys[type]}`);if(!r.ok)throw 0;const j=await r.json();const n=Number(j.value ?? j.count ?? 0);return n}catch{return null}}
+function statsAllowed(){try{return localStorage.getItem('bookbsl_stats_optout')!=='1'}catch{return true}}
+function oncePerSession(type){if(!statsAllowed())return false;const key='bookbsl-counted-'+type;try{if(sessionStorage.getItem(key))return false;sessionStorage.setItem(key,'1');return true}catch{return true}}
+document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('click',()=>track(el.dataset.track)));
+function count(key){if(oncePerSession(key))counterHit(key)}
+count('visits');
+function choices(target,name,title,options,multi=false){
+ const group=document.createElement('fieldset');
+ group.innerHTML='<legend>'+title+'</legend><div class="grid">'+options.map(o=>{
+ const [value,hint]=o.split('|');
+ return '<label class="pick"><input type="'+(multi?'checkbox':'radio')+'" name="'+name+'" value="'+value+'"><span>'+value+(hint?'<small>'+hint+'</small>':'')+'</span></label>'
+ }).join('')+'</div>';
+ $(target).append(group)
+}
+choices('#types','kind','Booking type',['Event or conference','Workplace meeting','Appointment','Education or training','Legal or official','Festival or performance','Public services','Something else']);
+choices('#formats','mode','Booking format',['In person','Online','Hybrid','Not sure']);
+choices('#support','role','Select all that apply',['BSL interpreter|Interprets between BSL and English','Deaf Relay|Adapts signing to the person’s needs','Communication support worker|Supports access to learning','Speech-to-text reporter|Produces live written English','Lipspeaker|Repeats speech for lipreading','Notetaker|Provides written notes','Please advise']);
+choices('#support','people','How many people need support?',['1 person','2–5 people','6 or more','Not sure']);
+choices('#support','preference','Has the person confirmed their preference?',['Yes','Not yet','I’m booking for myself']);
+choices('#support','media','Will there be photos, recording or livestreaming?',['No','Photos only','Recording or livestream','Not sure']);
+let step=0,started=false,editing=false;
+const data=k=>new FormData(form).getAll(k).join(', ').trim();
+function addDate(){
+ const slot=document.createElement('div');slot.className='slot';
+ slot.innerHTML='<label>Date<input type="date"></label><div class="times"><label>Start time<input type="time"></label><label>Finish time<input type="time"></label></div>';
+ if($('.slot')){
+ const remove=document.createElement('button');remove.type='button';remove.textContent='Remove date';
+ remove.onclick=()=>{form.append($('[role=alert]'));slot.remove();sync();$('#add').focus()};slot.append(remove)
+ }
+ $('#sessions').append(slot);return slot
+}
+addDate();
+$('#add').onclick=()=>{addDate().querySelector('input').focus();sync()};
+const sessions=()=>all('.slot').map(s=>Array.from(s.querySelectorAll('input'),i=>i.value));
+function groups(){
+ const dates=sessions().map(([d,a,b])=>(d?d.split('-').reverse().join('/'):'Date TBC')+' · '+(a||'Start TBC')+' – '+(b||'Finish TBC'));
+ return [
+ ['Booking',[data('kind')||'Choose a booking type',data('topic')]],
+ ['When and where',[data('mode')||'Format TBC',!$('#place').hidden&&(data('venue')||'Venue TBC'),!$('#remote').hidden&&(data('platform')||'Platform TBC'),...dates,data('repeat')]],
+ ['Support',[data('role')||'Support TBC',data('people')&&'People needing support: '+data('people'),data('preference')&&'Preference confirmed: '+data('preference'),data('media')&&'Recording / photos: '+data('media'),data('notes')]]
+ ].map(([title,values])=>[title,values.filter(Boolean).join('\n')])
+}
+function sync(){
+ $('[role=alert]').textContent='';$('[role=status]').textContent='';$('textarea[readonly]').hidden=true;
+ $('#place').hidden=!['In person','Hybrid'].includes(data('mode'));
+ $('#remote').hidden=!['Online','Hybrid'].includes(data('mode'));
+ const box=step===3?$('#review'):$('#brief');box.replaceChildren();
+ groups().forEach(([title,value],i)=>{
+ const row=document.createElement('div');row.className='row';
+ row.innerHTML='<div class="line"><b>'+title+'</b></div>';
+ if(i<step){
+ const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+title);
+ edit.onclick=()=>{editing=step===3;show(i)};row.firstChild.append(edit)
+ }
+ row.append(document.createTextNode(value));box.append(row)
+ })
+}
+function show(n,focus=true){
+ step=n;all('.panel').forEach((p,i)=>p.hidden=i!==n);
+ all('li').forEach((li,i)=>{li.className=i<=n?'done':'';if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+ $('#back').hidden=n===0;$('#fallback').hidden=n!==3;$('details').hidden=n===3;
+ $('.primary').textContent=n===3?'Open email draft →':editing?'Return to review →':'Continue →';
+ sync();
+ if(focus){const h=$('.panel:not([hidden]) h2');h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'instant'});track('booking_step',{step_number:n+1})}
+ if(n===3){editing=false;count('finishes');track('checklist_complete')}
+}
+$('details').open=matchMedia('(min-width:801px)').matches;
+show(0,false);
+form.oninput=()=>{if(!started){started=true;count('starts');track('checklist_start')}sync()};
+$('#back').onclick=()=>{editing=false;show(step-1)};
+function valid(){
+ const fail=(el,message)=>{const alert=$('[role=alert]');alert.id='warning';alert.textContent=message;el.setAttribute('aria-describedby','warning');el.closest('fieldset,.slot,label').after(alert);el.focus();el.scrollIntoView({block:'center',behavior:'instant'});return false};
+ for(const key of [['kind'],['mode'],['role','people','preference','media'],['person','reply']][step]){
+ const el=$('[name='+key+']');
+ if(!data(key)||!el.validity.valid)return fail(el,key==='reply'?'Enter a valid email address.':key==='person'?'Enter your full name.':'Choose an option above.')
+ }
+ if(step===1){
+ const today=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London'}).format(new Date()).split('/').reverse().join('-');
+ for(const slot of all('.slot')){
+ const [d,a,b]=slot.querySelectorAll('input');
+ for(const field of [d,a,b])if(!field.validity.valid)return fail(field,'Complete this field or leave it blank.');
+ if(d.value&&d.value<today)return fail(d,'Choose today or a future date.');
+ if(a.value&&b.value&&a.value>=b.value)return fail(b,'Finish must be after start. For overnight bookings, leave finish blank and add a note.')
+ }}
+ return true
+}
+function draft(){
+ return ['Hello cSeeker,','Please check availability and provide a quote for this BookBSL enquiry.',...groups().map(([k,v])=>k+'\n'+v),'Contact\n'+[data('person'),data('org'),data('reply')].filter(Boolean).join('\n')].join('\n\n')
+}
+function manual(body){
+ const t=$('textarea[readonly]');t.hidden=false;t.value=body;t.focus();t.select();
+ $('[role=status]').textContent='Copy the full text below and send it to cSeeker.'
+}
+$('#copy').onclick=async()=>{
+ if(!valid())return;
+ const body=draft();
+ try{await navigator.clipboard.writeText(body);$('[role=status]').textContent='Copied. Paste your enquiry into the contact form or an email and send it.'}catch{manual(body)}
+};
+form.onsubmit=e=>{
+ e.preventDefault();if(!valid())return;
+ if(step<3)return show(editing?3:step+1);
+ const subject='BookBSL enquiry — '+data('kind')+' — '+(sessions()[0][0]||'Date TBC');
+ const body=draft(),url='mailto:bookings@cseeker.co.uk?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ if(url.length>1900)return manual(body);
+ count('quotes');track('quote_email_click');location.href=url
+};
+})();
+</script>
 <section class="journeyBand" aria-labelledby="journeyTitle"><div class="shell"><div class="journeyIntro"><div class="eyebrow">How BookBSL works</div><h2 id="journeyTitle">From “I need support” to a clear enquiry.</h2><p class="lead">BookBSL helps you prepare the request. Sending the enquiry does not confirm a booking.</p></div><div class="journeyGrid"><article><span>1</span><h3>Tell us what you know</h3><p>Answer simple questions about the date, place, communication preference and support needed.</p></article><article><span>2</span><h3>cSeeker reviews it</h3><p>cSeeker checks suitable communication support, professional availability and the quote for the actual booking.</p></article><article><span>3</span><h3>You decide and confirm</h3><p>Review the quote and arrangements. The booking is confirmed only after you accept and cSeeker confirms it.</p></article></div></div></section>
-<section class="checker" id="checker"><div class="shell checkShell"><div class="checkIntro"><div><div class="eyebrow">2-minute booking journey</div><h2>Tell us what you need.</h2></div><div class="progressMeta"><p class="progressText" id="progressText" aria-live="polite">Step 1 of 9</p><div class="track" aria-hidden="true"><span id="progressBar"></span></div></div></div>
-<div class="checkReassurance" role="note" aria-label="Checklist reassurance"><span>✓ Free</span><span>✓ About 2 minutes</span><span>✓ No account</span><span>✓ No booking commitment</span></div>
-<form class="formCard" id="checkForm" novalidate>
-<section class="q active" data-step="1"><span class="qno">01 / 09</span><h2>What is the booking for?</h2><p class="help">Choose the closest option. This helps explain the setting and preparation needed.</p><div class="options three"><label class="choice"><input type="radio" name="bookingType" value="Event or conference"><span>Event or conference</span></label><label class="choice"><input type="radio" name="bookingType" value="Workplace meeting"><span>Workplace meeting</span></label><label class="choice"><input type="radio" name="bookingType" value="Appointment"><span>Appointment</span></label><label class="choice"><input type="radio" name="bookingType" value="Training or education"><span>Training or education</span></label><label class="choice"><input type="radio" name="bookingType" value="Legal or official meeting"><span>Legal or official</span></label><label class="choice"><input type="radio" name="bookingType" value="Other"><span>Other</span></label></div></section>
-<section class="q" data-step="2"><span class="qno">02 / 09</span><h2>When is the booking?</h2><p class="help">Choose the date and times if you know them. If a time is not decided yet, choose “Not confirmed yet”.</p><div class="dateTimeFields"><div class="timeFieldBox" id="dateBox"><label class="field dateField">Date<span class="fieldHint">Choose the booking date if you know it</span><input id="date" type="date" name="date"></label><label class="unknownToggle"><input type="checkbox" id="dateUnknown"><span>Date not confirmed yet</span></label></div><div class="timeFieldBox" id="startTimeBox"><label class="field">Start time<span class="fieldHint">Example: 10:30</span><input id="startTime" type="time" name="startTime"></label><label class="unknownToggle"><input type="checkbox" id="startTimeUnknown"><span>Start time not confirmed yet</span></label></div><div class="timeFieldBox" id="endTimeBox"><label class="field">Finish time<span class="fieldHint">Example: 17:00</span><input id="endTime" type="time" name="endTime"></label><label class="unknownToggle"><input type="checkbox" id="endTimeUnknown"><span>Finish time not confirmed yet</span></label></div></div><div class="tip">Use 24-hour time. For example, 5pm is 17:00.</div></section>
-<section class="q" data-step="3"><span class="qno">03 / 09</span><h2>Where will it happen?</h2><p class="help">Tell us where the booking will happen. For <strong>onsite</strong> bookings, add the venue, town or postcode. For <strong>online</strong> bookings, add the platform, such as Zoom or Microsoft Teams. For <strong>hybrid</strong> bookings, include both if you know them.</p><div class="options three"><label class="choice"><input type="radio" name="format" value="Onsite"><span>Onsite</span></label><label class="choice"><input type="radio" name="format" value="Online"><span>Online</span></label><label class="choice"><input type="radio" name="format" value="Hybrid"><span>Hybrid</span></label></div><div class="fields"><div class="timeFieldBox" id="locationBox"><label class="field full">Venue, town, postcode or online platform<span class="fieldHint">Add it if you know it</span><input id="location" name="location" type="text" placeholder="Example: NEC Birmingham, B40 1NT"></label><label class="unknownToggle"><input type="checkbox" id="locationUnknown"><span>Location or platform not confirmed yet</span></label></div></div></section>
-<section class="q" data-step="4"><span class="qno">04 / 09</span><h2>How many people need communication support?</h2><p class="help">For example, Deaf BSL users or people requesting another communication adjustment. An estimate is fine if the final number is not confirmed yet.</p><div class="options"><label class="choice"><input type="radio" name="deafUsers" value="1"><span>1 person</span></label><label class="choice"><input type="radio" name="deafUsers" value="2–5"><span>2–5 people</span></label><label class="choice"><input type="radio" name="deafUsers" value="6 or more"><span>6 or more</span></label><label class="choice"><input type="radio" name="deafUsers" value="Not confirmed"><span>Not confirmed yet</span></label></div></section>
-<section class="q" data-step="5"><span class="qno">05 / 09</span><h2>Has their communication preference been confirmed?</h2><p class="help">Do not assume. A Deaf person may use British Sign Language (BSL), speech-to-text, a lipspeaker, Deaf Relay or another form of support.</p><div class="options three"><label class="choice"><input type="radio" name="preference" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="preference" value="No"><span>No</span></label><label class="choice"><input type="radio" name="preference" value="Not yet"><span>Not yet</span></label></div><div class="tip">Best practice: ask the Deaf person what communication support they want before booking.</div></section>
-<section class="q" data-step="6"><span class="qno">06 / 09</span><h2>What support has been requested?</h2><p class="help">If you are not sure, choose “Need advice”. Hover, focus or choose an option to see a simple explanation.</p><div class="options three"><label class="choice roleChoice" data-role-description="A qualified professional who interprets between British Sign Language and English."><input type="radio" name="supportType" value="British Sign Language (BSL) interpreter"><span>British Sign Language interpreter</span></label><label class="choice roleChoice" data-role-description="A Deaf communication professional who can help when communication needs are more complex and a standard interpreter alone may not be enough."><input type="radio" name="supportType" value="Deaf Relay"><span>Deaf Relay</span></label><label class="choice roleChoice" data-role-description="Provides communication support, often in education or workplace settings. A Communication Support Worker is not the same role as a registered BSL interpreter."><input type="radio" name="supportType" value="Communication Support Worker"><span>Communication Support Worker</span></label><label class="choice roleChoice" data-role-description="Turns spoken English into live written text for someone who prefers to read rather than use British Sign Language."><input type="radio" name="supportType" value="Speech-to-text / captions"><span>Speech-to-text</span></label><label class="choice roleChoice" data-role-description="A lipspeaker makes spoken language easier to lipread. A notetaker produces clear written notes. These are different support roles."><input type="radio" name="supportType" value="Lipspeaker or notetaker"><span>Lipspeaker / notetaker</span></label><label class="choice roleChoice" data-role-description="Choose this if you are unsure. cSeeker can use your booking details and the Deaf person's preference to recommend suitable support."><input type="radio" name="supportType" value="Need advice"><span>Need advice</span></label></div><div class="roleExplain" id="roleExplain" aria-live="polite"><strong>What does each role mean?</strong><span id="roleExplainText">Hover, focus or choose an option above to see a simple explanation.</span></div></section>
-<section class="q" data-step="7"><span class="qno">07 / 09</span><h2>How many interpreters or support professionals are planned?</h2><p class="help">Long, intensive, stage or livestream work may need a team. The right number depends on the booking.</p><div class="options three"><label class="choice"><input type="radio" name="supportCount" value="1"><span>1</span></label><label class="choice"><input type="radio" name="supportCount" value="2 or more"><span>2 or more</span></label><label class="choice"><input type="radio" name="supportCount" value="Need advice"><span>Need advice</span></label></div></section>
-<section class="q" data-step="8"><span class="qno">08 / 09</span><h2>Will it be recorded, photographed or livestreamed?</h2><p class="help">Tell the interpreter or agency in advance because recording and broadcast can affect consent, preparation and the quote.</p><div class="options"><label class="choice"><input type="radio" name="recording" value="No"><span>No</span></label><label class="choice"><input type="radio" name="recording" value="Photos only"><span>Photos only</span></label><label class="choice"><input type="radio" name="recording" value="Recorded or livestreamed"><span>Recorded / livestreamed</span></label><label class="choice"><input type="radio" name="recording" value="Not confirmed"><span>Not confirmed</span></label></div></section>
-<section class="q" data-step="9"><span class="qno">09 / 09</span><h2>Anything to help the interpreter prepare?</h2><p class="help">For example: an agenda, slides, a script, speaker names or specialist words. You can send these later if they are not ready yet.</p><div class="options three"><label class="choice"><input type="radio" name="prep" value="Ready to share"><span>Yes, ready to share</span></label><label class="choice"><input type="radio" name="prep" value="Some information"><span>Some information</span></label><label class="choice"><input type="radio" name="prep" value="Not yet"><span>Not yet</span></label></div><div class="fields"><label class="field full">Anything else we should know? <span style="font-weight:500;color:var(--muted)">(optional)</span><textarea id="notes" name="notes" placeholder="For example: access needs, parking, stage position, dress code, security or specialist words."></textarea></label></div></section>
-<p class="error" id="error" role="alert"></p><div class="navBtns"><button class="btn" type="button" id="backBtn" hidden>← Back</button><button class="btn primary" type="button" id="nextBtn">Next question →</button></div>
-</form></div></section>
-<section class="results" id="results" aria-live="polite"><div class="shell resultGrid"><aside class="score"><div class="eyebrow">Booking check</div><div class="scoreHuge"><span id="scoreNumber">0</span>%</div><h3 id="scoreTitle" style="color:white">Your booking summary.</h3><p id="scoreText">This helps show what is ready and what may still be useful to add.</p><button class="btn" type="button" id="copyBtn">Copy my booking brief</button></aside><div><span class="status" id="actionCount">0 things to check</span><h2>Your booking summary.</h2><p class="lead">Review anything BookBSL has flagged, then send the brief to cSeeker to check suitable support, availability and pricing.</p><section class="recommendationCard" id="bookbslRecommendation" aria-live="polite"><div class="eyebrow">What happens next</div><h3>Your booking brief at a glance</h3><div class="recommendationGrid"><div><strong>Support</strong><span id="recSupport">Checking…</span></div><div><strong>Format</strong><span id="recFormat">Checking…</span></div><div><strong>Timing</strong><span id="recTiming">Checking…</span></div></div><p class="recommendationAdvice" id="recAdvice"></p></section><div id="actionsNeeded" class="actionsNeeded"></div><div class="summaryCard"><h3>Your booking details</h3><div id="summaryRows"></div><div class="toolRow"><button class="btn small" type="button" id="restartBtn">Book another session</button></div></div><div class="quoteBox"><h3>Check availability &amp; get a quote</h3><p>Send this booking brief to cSeeker. They can review the details, confirm suitable support, check availability and reply with a quote.</p><a class="btn dark" id="quoteBtn" href="mailto:bookings@cseeker.co.uk">Check availability &amp; get a quote →</a><p class="quoteMicro">Opens your email app with the booking brief filled in. Sending the enquiry does not confirm a booking.</p></div></div></div></section>
 
 <aside class="shell" aria-label="Visual booking guide" style="margin:24px auto;padding:18px 22px;border:1px solid var(--line,#C8D3D6);border-radius:16px;background:#fff"><strong>Not sure how to book a BSL interpreter?</strong><p style="margin:6px 0">See the complete booking process, from initial enquiry to confirmation.</p><a href="how-to-book-bsl-interpreter.html#booking-flowchart" data-track="home_booking_flowchart">View the step-by-step booking flowchart →</a></aside>
 <section class="section serviceArea" id="uk-service-areas"><div class="shell serviceAreaGrid"><div><div class="eyebrow">UK service areas</div><h2>Request a BSL interpreter anywhere in the UK.</h2><p class="lead">BookBSL helps you prepare onsite, online and hybrid enquiries for England, Scotland, Wales and Northern Ireland. cSeeker then checks suitable communication support, interpreter availability, travel and the quote for your actual booking.</p><div class="serviceAreaCards"><article class="serviceAreaCard"><strong>Onsite bookings</strong><p>Request support for workplaces, appointments, education, conferences, exhibitions and public events across the UK.</p></article><article class="serviceAreaCard"><strong>Online bookings</strong><p>Prepare remote bookings on Zoom, Microsoft Teams and other platforms from any UK location.</p></article><article class="serviceAreaCard"><strong>Large and specialist events</strong><p>Share the programme, venue and access plan so cSeeker can advise on the suitable team and preparation.</p></article></div></div><aside class="serviceAreaEnquiry"><h3>Looking for a BSL interpreter near you?</h3><p>For local venue and travel planning, see our <a href="bsl-interpreter-birmingham.html">Birmingham and West Midlands BSL interpreter guide</a>.</p><p>Include these details so availability and travel can be checked accurately:</p><ul><li>venue, town or city and postcode</li><li>date and exact start and finish times</li><li>onsite, online or hybrid format</li><li>purpose, communication preference and preparation material</li></ul><div class="serviceAreaActions"><a class="btn primary" href="#checker" data-track="service_area_checklist">Start the free checklist →</a><a class="btn" href="mailto:bookings@cseeker.co.uk?subject=UK%20BSL%20interpreter%20availability&body=Hello%20cSeeker%2C%0A%0AI%20would%20like%20to%20check%20availability%20for%20a%20BSL%20interpreter.%0A%0ADate%3A%0AStart%20and%20finish%20time%3A%0AVenue%2C%20town%20or%20postcode%3A%0AOnsite%2C%20online%20or%20hybrid%3A%0APurpose%20of%20booking%3A%0AAnything%20else%3A%0A%0AThank%20you" data-track="service_area_enquiry">Request availability &amp; a quote</a></div><p class="serviceAreaNote">All bookings are subject to suitable professional availability, travel and agreed terms.</p></aside></div></section>
@@ -1063,181 +1258,7 @@ h1 span{color:var(--blue,var(--bookbsl-blue))}
   </div>
   <div class="bookbslFooterBottom">© 2026 cSeeker Ltd. BookBSL is a service by cSeeker Ltd.</div>
 </div></footer>
-<script>
-(function(){
-const qs=(s,p=document)=>p.querySelector(s),qsa=(s,p=document)=>[...p.querySelectorAll(s)];
-const form=qs('#checkForm'),steps=qsa('.q'),nextBtn=qs('#nextBtn'),backBtn=qs('#backBtn'),error=qs('#error'),progressText=qs('#progressText'),progressBar=qs('#progressBar');let step=1,started=false;
-const labels={bookingType:'Booking type',date:'Date',startTime:'Start time',endTime:'Finish time',format:'Format',location:'Venue / platform',deafUsers:'Deaf people needing support',preference:'Communication preference checked',supportType:'Support requested',supportCount:'Professionals planned',recording:'Recording / livestream',prep:'Preparation information available',notes:'Extra notes'};
-const roleExplainText=qs('#roleExplainText');qsa('.roleChoice').forEach(choice=>{const show=()=>{if(roleExplainText)roleExplainText.textContent=choice.dataset.roleDescription||''};choice.addEventListener('mouseenter',show);choice.addEventListener('focusin',show);const input=choice.querySelector('input');if(input)input.addEventListener('change',show)});
-function setupUnknownTime(checkId,inputId,boxId){const check=qs('#'+checkId),input=qs('#'+inputId),box=qs('#'+boxId);if(!check||!input)return;const sync=()=>{if(check.checked){input.value='';input.disabled=true;input.setAttribute('aria-disabled','true');box?.classList.add('isUnknown')}else{input.disabled=false;input.removeAttribute('aria-disabled');box?.classList.remove('isUnknown')}};check.addEventListener('change',sync);sync()}
-setupUnknownTime('startTimeUnknown','startTime','startTimeBox');setupUnknownTime('endTimeUnknown','endTime','endTimeBox');
-function setupUnknownField(checkId,inputId,boxId){const check=qs('#'+checkId),input=qs('#'+inputId),box=qs('#'+boxId);if(!check||!input)return;const sync=()=>{if(check.checked){input.value='';input.disabled=true;input.setAttribute('aria-disabled','true');box?.classList.add('isUnknown')}else{input.disabled=false;input.removeAttribute('aria-disabled');box?.classList.remove('isUnknown')}};check.addEventListener('change',sync);sync()}
-setupUnknownField('dateUnknown','date','dateBox');setupUnknownField('locationUnknown','location','locationBox');
-const COUNTER='https://countapi.mileshilliard.com/api/v1';
-const counterKeys={visits:'bookbsl-guyorlov-202609-visits',starts:'bookbsl-guyorlov-202609-starts',finishes:'bookbsl-guyorlov-202609-finishes',quotes:'bookbsl-guyorlov-202609-quotes'};
-function track(name,props={}){try{if(window.BookBSLAnalyticsConsent?.status()!=='granted')return;if(typeof window.gtag==='function')window.gtag('event',name,props);if(typeof window.plausible==='function')window.plausible(name,{props})}catch(e){}}
-async function counterGet(type){try{const r=await fetch(`${COUNTER}/get/${counterKeys[type]}`);if(r.status===404)return 0;if(!r.ok)throw 0;const j=await r.json();return Number(j.value ?? j.count ?? 0)}catch{return null}}
-async function counterHit(type){try{const r=await fetch(`${COUNTER}/hit/${counterKeys[type]}`);if(!r.ok)throw 0;const j=await r.json();const n=Number(j.value ?? j.count ?? 0);if(qs('#'+type))qs('#'+type).textContent=n.toLocaleString('en-GB');return n}catch{return null}}
-async function loadCounters(){for(const type of Object.keys(counterKeys)){const n=await counterGet(type);if(qs('#'+type))qs('#'+type).textContent=n===null?'—':n.toLocaleString('en-GB')}}
-function statsAllowed(){try{return localStorage.getItem('bookbsl_stats_optout')!=='1'}catch{return true}}
-function oncePerSession(type){if(!statsAllowed())return false;const key='bookbsl-counted-'+type;try{if(sessionStorage.getItem(key))return false;sessionStorage.setItem(key,'1');return true}catch{return true}}
-loadCounters().then(()=>{if(oncePerSession('visits'))counterHit('visits')});
-document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('click',()=>track(el.dataset.track)));
-// Start the checklist from the hero booking-type panel.
-document.querySelectorAll('[data-booking-type]').forEach(btn=>btn.addEventListener('click',()=>{
-  const type=btn.dataset.bookingType;
-  const input=[...document.querySelectorAll('input[name="bookingType"]')].find(x=>x.value===type);
-  if(!input)return;
-  input.checked=true;
-  if(!started){started=true;track('checklist_start',{cta_location:'hero_booking_type'});if(oncePerSession('starts'))counterHit('starts')}
-  track('hero_booking_type',{booking_type:type});
-  step=2;
-  showStep(false);
-  requestAnimationFrame(()=>document.querySelector('#checker').scrollIntoView({behavior:'smooth',block:'start'}));
-}));
-
-function radio(name){const x=qs(`input[name="${name}"]:checked`);return x?x.value:''}function val(id){return(qs('#'+id)?.value||'').trim()}
-function activeQuestion(){return qs(`.q[data-step="${step}"]`)}
-function showStep(moveFocus=false){steps.forEach(s=>{const on=Number(s.dataset.step)===step;s.classList.toggle('active',on);s.setAttribute('aria-hidden',on?'false':'true')});progressText.textContent=`Step ${step} of 9`;progressBar.style.width=`${(step/9)*100}%`;backBtn.hidden=step===1;nextBtn.textContent=step===9?'See my booking summary →':'Continue →';error.textContent='';track('checklist_step_view',{step});if(moveFocus){const q=activeQuestion();requestAnimationFrame(()=>q.scrollIntoView({behavior:'smooth',block:'start'}));setTimeout(()=>q.querySelector('input,button,textarea,select')?.focus({preventScroll:true}),250)}}
-function validStep(){const rr={1:'bookingType',3:'format',4:'deafUsers',5:'preference',6:'supportType',7:'supportCount',8:'recording',9:'prep'};if(rr[step]&&!radio(rr[step]))return'Please choose an option before continuing.';if(step===2&&((!val('date')&&!qs('#dateUnknown')?.checked)||(!val('startTime')&&!qs('#startTimeUnknown')?.checked)||(!val('endTime')&&!qs('#endTimeUnknown')?.checked)))return'Please add the date and times you know, or choose “Not confirmed yet”.';if(step===3&&!val('location')&&!qs('#locationUnknown')?.checked)return'Please add the venue or platform, or choose “Location or platform not confirmed yet”.';return''}
-nextBtn.addEventListener('click',()=>{const msg=validStep();if(msg){error.textContent=msg;error.scrollIntoView({behavior:'smooth',block:'center'});return}if(!started){started=true;track('checklist_start',{cta_location:'checklist_continue'});if(oncePerSession('starts'))counterHit('starts')}track('checklist_step_complete',{step});if(step<9){step++;showStep(true);return}buildResults()});backBtn.addEventListener('click',()=>{if(step>1){step--;showStep(true)}});
-function timeOrderIssue(start,end){if(!start||!end)return false;const[sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);return eh*60+em<=sh*60+sm}
-function minutesBetween(start,end){if(!start||!end||timeOrderIssue(start,end))return null;const[sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);return(eh*60+em)-(sh*60+sm)}
-function prettyDate(v){if(!v)return'Not provided';const d=new Date(v+'T12:00:00');return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(d)}
-function summaryData(){return{bookingType:radio('bookingType'),date:qs('#dateUnknown')?.checked?'Not confirmed':prettyDate(val('date')),startTime:qs('#startTimeUnknown')?.checked?'Not confirmed':val('startTime'),endTime:qs('#endTimeUnknown')?.checked?'Not confirmed':val('endTime'),format:radio('format'),location:qs('#locationUnknown')?.checked?'Not confirmed':(val('location')||'Not provided'),deafUsers:radio('deafUsers'),preference:radio('preference'),supportType:radio('supportType'),supportCount:radio('supportCount'),recording:radio('recording'),prep:radio('prep'),notes:val('notes')||'None added'}}
-function checks(){const a=[],start=val('startTime'),end=val('endTime'),duration=minutesBetween(start,end);if(qs('#dateUnknown')?.checked)a.push(['Confirm the date','The booking date is not confirmed yet. Send the final date when you know it.']);if(qs('#locationUnknown')?.checked)a.push(['Confirm the location or platform','The venue, town, postcode or online platform is not confirmed yet. Send it when you know it.']);if(qs('#startTimeUnknown')?.checked)a.push(['Confirm the start time','The start time is not confirmed yet. Send the final time when you know it.']);if(qs('#endTimeUnknown')?.checked)a.push(['Confirm the finish time','The finish time is not confirmed yet. Send the final time when you know it.']);if(timeOrderIssue(start,end))a.push(['Check the finish time','The finish time is the same as or earlier than the start time. Please check it before sending your enquiry.']);if(radio('preference')!=='Yes')a.push(['Check communication preference','Ask the Deaf person which communication support they want.']);if(radio('deafUsers')==='Not confirmed')a.push(['Check how many people need support','Add the number of Deaf people who need communication support, even if it is only an estimate.']);if(radio('supportType')==='Need advice')a.push(['Ask which support to book','Tell cSeeker the person’s communication preference and booking details so they can advise.']);if(radio('supportCount')==='Need advice')a.push(['Check how many professionals are needed','cSeeker can advise whether one or more interpreters or communication professionals are suitable.']);if(duration!==null&&duration>90&&radio('supportCount')==='1')a.push(['Check if one interpreter is enough','This booking is longer than 90 minutes. Ask cSeeker whether one interpreter is suitable or whether a team is recommended.']);if(radio('recording')==='Not confirmed')a.push(['Check recording plans','Confirm whether there will be photos, recording or livestreaming and tell cSeeker.']);if(radio('recording')==='Recorded or livestreamed'&&radio('supportCount')==='1')a.push(['Tell cSeeker about recording or livestreaming','Recorded or livestreamed work can affect preparation and the number of interpreters recommended.']);if(radio('prep')==='Not yet')a.push(['Send preparation information when ready','An agenda, slides, script, speaker names or specialist words can help the interpreter prepare.']);if(radio('prep')==='Some information')a.push(['Send the rest of the preparation information','Share any remaining agenda, slides, script, speaker names or specialist words when available.']);return a}
-function buildResults(){const c=checks();let score=Math.max(35,100-(c.length*9));if(c.length===0)score=100;track('checklist_complete',{readiness_score:score,actions_to_check:c.length});if(oncePerSession('finishes'))counterHit('finishes');qs('#scoreNumber').textContent=score;qs('#scoreTitle').textContent=score>=90?'Good — ready to send.':score>=70?'Good — almost ready.':'A few useful details are missing.';qs('#scoreText').textContent=score>=90?'Your brief has the main information cSeeker needs.':score>=70?`${c.length} useful detail${c.length===1?'':'s'} still to check below.`:`Add the ${c.length} item${c.length===1?'':'s'} below to give cSeeker a clearer brief.`;qs('#actionCount').textContent=c.length?`${c.length} thing${c.length===1?'':'s'} to check`:'No major gaps found';const wrap=qs('#actionsNeeded');wrap.innerHTML='';if(!c.length){wrap.innerHTML='<div class="goodBox">✓ No major gaps found. cSeeker may still ask a few questions about the booking.</div>'}else c.forEach((x,i)=>{const el=document.createElement('div');el.className='actionItem';el.innerHTML=`<div class="actionIcon">${i+1}</div><div><strong>${escapeHtml(x[0])}</strong><p>${escapeHtml(x[1])}</p></div>`;wrap.appendChild(el)});const data=summaryData(),rows=qs('#summaryRows');rows.innerHTML='';Object.entries(data).forEach(([k,v])=>{const r=document.createElement('div');r.className='summaryRow';r.innerHTML=`<strong>${escapeHtml(labels[k]||k)}</strong><span>${escapeHtml(v||'Not provided')}</span>`;rows.appendChild(r)});const body=makeText(data,c,score),subject=`BookBSL enquiry — ${data.bookingType} — ${data.date}`,href=`mailto:bookings@cseeker.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;qs('#quoteBtn').href=href;qs('#quoteBtn').onclick=()=>{track('quote_click',{contact_method:'email',enquiry_status:'draft_opened'});if(oncePerSession('quotes'))counterHit('quotes')};const resultsEl=qs('#results');resultsEl.style.display='block';resultsEl.setAttribute('tabindex','-1');requestAnimationFrame(()=>{resultsEl.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>resultsEl.focus({preventScroll:true}),350)});qs('#copyBtn').onclick=async()=>{track('summary_copy');try{await navigator.clipboard.writeText(body);qs('#copyBtn').textContent='Copied ✓';setTimeout(()=>qs('#copyBtn').textContent='Copy my booking brief',1800)}catch(e){alert('Copy was blocked by your browser. Please use the email button instead.')}}}
-function makeText(d,c,score){return`Hello cSeeker,\n\nA new BSL support enquiry has been prepared through BookBSL.co.uk.\n\nBOOKING DETAILS\n\nType: ${d.bookingType}\nDate: ${d.date}\nTime: ${d.startTime}–${d.endTime}\nLocation: ${d.location}\nFormat: ${d.format}\n\nSupport required: ${d.supportType}\nDeaf attendees: ${d.deafUsers}\nCommunication preference confirmed: ${d.preference}\nInterpreter / support team: ${d.supportCount}\nRecording / photography / livestream: ${d.recording}\nPreparation information: ${d.prep}\nAdditional notes: ${d.notes}\n\nNEXT STEP\n\nPlease review the booking and advise on:\n- the recommended number of interpreters or communication professionals\n- availability\n- quotation and any expenses\n\nThank you for using BookBSL.co.uk.`}
-function escapeHtml(s){return String(s).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
-qs('#restartBtn').addEventListener('click',()=>{track('book_another_session');form.reset();step=1;started=false;showStep();qs('#results').style.display='none';qs('#checker').scrollIntoView({behavior:'smooth',block:'start'})});window.addEventListener('pagehide',()=>{if(started&&qs('#results')?.style.display!=='block')track('checklist_abandon',{last_step:step})});showStep();
-})();
-
-
-/* BookBSL booking UX enhancement JS */
-(function(){
-  const byId=id=>document.getElementById(id);
-  const checked=name=>document.querySelector(`input[name="${name}"]:checked`)?.value||'';
-
-  function enhanceUnknown(checkId,boxId,normalText,checkedText){
-    const check=byId(checkId),box=byId(boxId);
-    if(!check||!box)return;
-    const text=box.querySelector('.unknownToggle span');
-    if(!text)return;
-    const sync=()=>{text.textContent=check.checked?checkedText:normalText;};
-    check.addEventListener('change',sync);
-    sync();
-  }
-  enhanceUnknown('startTimeUnknown','startTimeBox','Start time not confirmed yet','✓ Start time: not confirmed yet');
-  enhanceUnknown('endTimeUnknown','endTimeBox','Finish time not confirmed yet','✓ Finish time: not confirmed yet');
-
-  const locationInput=byId('location');
-  let formatHint=byId('formatHint');
-  if(locationInput && !formatHint){
-    formatHint=document.createElement('div');
-    formatHint.id='formatHint';
-    formatHint.className='conditionalHint';
-    formatHint.setAttribute('aria-live','polite');
-    locationInput.insertAdjacentElement('afterend',formatHint);
-  }
-  function updateFormatHelp(){
-    if(!locationInput||!formatHint)return;
-    const f=checked('format').toLowerCase();
-    const label=locationInput.closest('.field');
-    const firstText=label?[...label.childNodes].find(n=>n.nodeType===3&&n.textContent.trim()):null;
-    if(f.includes('online')||f.includes('remote')){
-      locationInput.placeholder='Zoom, Teams or another platform';
-      if(firstText)firstText.textContent='Platform / link ';
-      formatHint.textContent='Online booking: add the platform if known. You can send the joining link later.';
-    }else if(f.includes('hybrid')){
-      locationInput.placeholder='Venue and online platform';
-      if(firstText)firstText.textContent='Venue / platform ';
-      formatHint.textContent='Hybrid booking: add both the venue and online platform if you know them.';
-    }else if(f){
-      locationInput.placeholder='Venue name and town / city';
-      if(firstText)firstText.textContent='Venue / location ';
-      formatHint.textContent='In-person booking: add the venue name and town or city. Full access details can follow later.';
-    }else{
-      formatHint.textContent='Choose the format first and BookBSL will tell you what location information is useful.';
-    }
-  }
-  document.querySelectorAll('input[name="format"]').forEach(el=>el.addEventListener('change',updateFormatHelp));
-  updateFormatHelp();
-
-  const dt=document.querySelector('.dateTimeFields');
-  let teamHint=byId('teamHint');
-  if(dt && !teamHint){
-    teamHint=document.createElement('div');
-    teamHint.id='teamHint';
-    teamHint.className='smartHint';
-    teamHint.hidden=true;
-    teamHint.setAttribute('aria-live','polite');
-    dt.insertAdjacentElement('afterend',teamHint);
-  }
-  function minsBetween(a,b){
-    if(!a||!b)return null;
-    const [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number);
-    const m=(bh*60+bm)-(ah*60+am);
-    return m>0?m:null;
-  }
-  function updateTeamHint(){
-    if(!teamHint)return;
-    const duration=minsBetween(byId('startTime')?.value||'',byId('endTime')?.value||'');
-    const recording=checked('recording').toLowerCase();
-    const one=checked('supportCount')==='1';
-    const long=duration!==null&&duration>90;
-    const recorded=recording.includes('record')||recording.includes('livestream');
-    if(long||recorded){
-      teamHint.hidden=false;
-      teamHint.textContent=one?'This booking may need more than one interpreter. BookBSL will flag this so cSeeker can confirm the right team.':'Longer or recorded bookings can affect how many interpreters are recommended. cSeeker can confirm the right team.';
-    }else{
-      teamHint.hidden=true;
-    }
-  }
-  ['startTime','endTime'].forEach(id=>byId(id)?.addEventListener('change',updateTeamHint));
-  document.querySelectorAll('input[name="recording"],input[name="supportCount"]').forEach(el=>el.addEventListener('change',updateTeamHint));
-  updateTeamHint();
-
-  function renderRecommendation(){
-    const card=byId('bookbslRecommendation');
-    if(!card)return;
-    let d={};
-    try{if(typeof summaryData==='function')d=summaryData()}catch(e){}
-    const support=d.supportType||checked('supportType')||'Ask cSeeker for advice';
-    const count=d.supportCount||checked('supportCount')||'Number to be confirmed';
-    const format=d.format||checked('format')||'Not confirmed';
-    const date=d.date||byId('date')?.value||'Date not confirmed';
-    const start=d.startTime||byId('startTime')?.value||'Not confirmed';
-    const end=d.endTime||byId('endTime')?.value||'Not confirmed';
-    const duration=minsBetween(byId('startTime')?.value||'',byId('endTime')?.value||'');
-    const recording=checked('recording').toLowerCase();
-    const one=checked('supportCount')==='1';
-    const needsTeamCheck=(duration!==null&&duration>90)||recording.includes('record')||recording.includes('livestream');
-    byId('recSupport').textContent=`${support}${count?` · ${count}`:''}`;
-    byId('recFormat').textContent=format;
-    byId('recTiming').textContent=`${date} · ${start}–${end}`;
-    const advice=byId('recAdvice');
-    if(needsTeamCheck&&one){
-      advice.textContent='Recommendation: ask cSeeker whether a team of two interpreters is more suitable for the duration or recording requirements.';
-    }else if(count==='Need advice'||!count){
-      advice.textContent='Recommendation: let cSeeker confirm how many communication professionals are suitable for this booking.';
-    }else{
-      advice.textContent='Recommendation: send this brief to cSeeker so they can check availability, confirm the right support and provide a quote.';
-    }
-  }
-
-  const results=byId('results');
-  if(results){
-    const obs=new MutationObserver(()=>{
-      const visible=getComputedStyle(results).display!=='none';
-      if(visible){renderRecommendation();window.bookbslUxComplete=true;}
-    });
-    obs.observe(results,{attributes:true,attributeFilter:['style','class']});
-  }
-
-
-})();
-
-</script>
 <script src="page-analytics.js" defer></script>
 </body>
 </html>
+
