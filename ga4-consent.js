@@ -109,14 +109,24 @@
   if (readChoice() === 'granted') loadAnalytics();
   else stopAnalytics();
 
-  // Track contact intent only after analytics consent. This is not a confirmed booking.
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="mailto:"]');
-    if (!link || readChoice() !== 'granted' || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'contact_email_click', {
-      contact_method: 'email',
-      link_location: link.id === 'quoteBtn' ? 'booking_summary' : 'site_link'
-    });
+  // Never include a draft, a mailto URL or any booking answers in event parameters.
+  // composedPath also sees links in the booking form's open shadow root.
+  document.addEventListener('click', event => {
+    if (readChoice() !== 'granted' || typeof window.gtag !== 'function') return;
+    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement);
+    if (!link) return;
+    const action = link.dataset.track;
+    if (action) window.gtag('event', action);
+    if (link.protocol === 'mailto:') {
+      window.gtag('event', 'contact_email_click', {
+        contact_method: 'email',
+        link_location: link.dataset.location || action || 'site_link'
+      });
+    } else if (link.hash === '#checker') {
+      window.gtag('event', 'booking_link_click', {
+        link_location: link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'content'
+      });
+    }
   });
 
   const ready = () => {

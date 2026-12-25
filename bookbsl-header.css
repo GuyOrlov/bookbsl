@@ -6,7 +6,7 @@
 .bookbslMenuToggle{display:none}
 .bookbslMobilePanel{display:contents}
 
-@media (min-width:681px){
+@media (min-width:961px){
   html body .top .shell{
     width:min(1160px,calc(100% - 32px))!important;
     margin:0 auto!important;
@@ -65,6 +65,7 @@
 
   html body .top .topnav{
     margin:0 0 0 auto!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
     padding:0!important;
     display:flex!important;
     align-items:center!important;
@@ -182,16 +183,9 @@
   html body .top .mobileCtaText{display:none!important}
 }
 
-@media (min-width:681px) and (max-width:900px){
-  html body .top .topin{gap:18px!important}
-  html body .top .brandSub{display:none!important}
-  html body .top .topnav{gap:8px!important}
-  html body .top .topnav>a:not(.header-cta),
-  html body .top .topnav>.bookbslMobilePanel>a:not(.header-cta){padding:0 9px!important;font-size:.86rem!important}
-  html body .top .topnav .header-cta{width:142px!important;min-width:142px!important;max-width:142px!important;flex-basis:142px!important;font-size:.86rem!important;padding:0 12px!important;margin-left:4px!important}
-}
 
-@media (max-width:680px){
+
+@media (max-width:960px){
   html body .top{overflow:visible!important}
 
   html body .top .shell{
@@ -437,7 +431,7 @@ html body .top .bookbslMenuToggle{
 }
 
 /* Six-link desktop navigation stays compact without crowding the brand. */
-@media (min-width:901px){
+@media (min-width:961px){
   html body .top .topnav{gap:8px!important}
   html body .top .topnav>.bookbslMobilePanel>a:not(.header-cta){
     padding:0 10px!important;
@@ -451,22 +445,11 @@ html body .top .bookbslMenuToggle{
     margin-left:4px!important;
   }
 }
-@media (min-width:681px) and (max-width:900px){
-  html body .top .topin{gap:12px!important}
-  html body .top .brand{font-size:1.08rem!important}
-  html body .top .brandmark{width:38px!important;height:38px!important;flex-basis:38px!important}
-  html body .top .topnav{gap:3px!important}
-  html body .top .topnav>.bookbslMobilePanel>a:not(.header-cta){
-    padding:0 6px!important;
-    font-size:.78rem!important;
-  }
-  html body .top .topnav .header-cta{
-    width:124px!important;
-    min-width:124px!important;
-    max-width:124px!important;
-    flex-basis:124px!important;
-    padding:0 9px!important;
-    font-size:.8rem!important;
-    margin-left:2px!important;
-  }
+
+
+#guides, #book-bsl-interpreter-guide, #uk-service-areas {scroll-margin-top:90px}
+@media(max-width:960px){
+  html body .top .topnav > a:not(.header-cta) {display:none!important}
+  html body .top .topnav > a.header-cta {width:auto!important; min-width:0!important; font-size:.85rem!important; white-space:normal!important}
+  html body .top .bookbslMobilePanel {max-height:calc(100dvh - 95px);overflow-y:auto}
 }
