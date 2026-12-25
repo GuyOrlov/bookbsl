@@ -3,23 +3,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 
-GUIDE_PAGES = {
-    "access-to-work-bsl-interpreter.html",
-    "bsl-interpreter-cost.html",
-    "bsl-interpreter-education.html",
-    "bsl-interpreter-events.html",
-    "bsl-interpreter-healthcare.html",
-    "bsl-interpreter-legal-official.html",
-    "bsl-interpreter-work-meetings.html",
-    "online-bsl-interpreter.html",
-    "how-to-book-bsl-interpreter.html",
-    "how-far-ahead-book-bsl-interpreter.html",
-    "one-or-two-bsl-interpreters.html",
-}
-
 STYLE_ID = "bookbsl-global-nav-footer-20260912"
-HEADER_STYLESHEET = '<link rel="stylesheet" href="bookbsl-header.css?v=20261004-1">'
-HEADER_SCRIPT = '<script src="bookbsl-header.js?v=20261004-1" defer></script>'
+HEADER_STYLESHEET = '<link rel="stylesheet" href="bookbsl-header.css?v=20261225-1">'
+HEADER_SCRIPT = '<script src="bookbsl-header.js?v=20261225-1" defer></script>'
 BRAND_STYLESHEET_VERSION = "20261004-3"
 
 STYLE = f'''<style id="{STYLE_ID}">
@@ -49,7 +35,7 @@ FOOTER = '''<footer class="bookbslFooter"><div class="shell">
     <div class="bookbslFooterBrand">
       <strong>BookBSL</strong>
       <p class="bookbslFooterTagline">Clear booking. Clear communication.</p>
-      <p>A free UK booking-preparation resource by cSeeker Ltd, helping organisations prepare clearer British Sign Language interpreter enquiries.</p>
+      <p>A free UK booking tool from cSeeker Ltd. Prepare a British Sign Language interpreter enquiry and request a quote in four steps.</p>
       <p>CSEEKER LIMITED · Company No. 08924049 · Registered in England and Wales.</p>
     </div>
     <nav class="bookbslFooterGroup" aria-label="Explore BookBSL">
@@ -66,6 +52,7 @@ FOOTER = '''<footer class="bookbslFooter"><div class="shell">
       <a href="how-to-book-bsl-interpreter.html">How to book</a>
       <a href="bsl-interpreter-cost.html">Interpreter costs</a>
       <a href="mailto:bookings@cseeker.co.uk">Contact cSeeker</a>
+      <a href="https://cseeker.co.uk/">Visit cSeeker</a>
     </nav>
     <nav class="bookbslFooterGroup" aria-label="Legal information">
       <strong>Legal</strong>
@@ -78,13 +65,13 @@ FOOTER = '''<footer class="bookbslFooter"><div class="shell">
 </div></footer>'''
 
 
-def header_for(name: str) -> str:
-    guide_current = ' aria-current="page"' if name in GUIDE_PAGES else ''
-    prep_current = ' aria-current="page"' if name == "awareness.html" else ''
-    pricing_current = ' aria-current="page"' if name == "bsl-interpreter-cost.html" else ''
-    data_current = ' aria-current="page"' if name == "data.html" else ''
-    law_current = ' aria-current="page"' if name == "law.html" else ''
-    return f'''<header class="top"><div class="shell topin"><a class="brand" href="./"><span class="brandmark">BSL</span><span>Book<b>BSL</b><small class="brandSub">A cSeeker service</small></span></a><nav class="topnav" aria-label="Main navigation"><a href="./#guides"{guide_current}>Guides</a><a href="bsl-interpreter-cost.html"{pricing_current}>Pricing</a><a href="awareness.html"{prep_current}>Access preparation</a><a href="data.html"{data_current}>Data</a><a href="law.html"{law_current}>Laws</a><a class="header-cta navCta" href="./#checker"><span class="desktopCtaText">Start booking</span><span class="mobileCtaText">Start booking</span></a></nav></div></header>'''
+HEADER = '''<header class="top"><div class="shell topin"><a class="brand" href="./"><span class="brandmark">BSL</span><span>Book<b>BSL</b><small class="brandSub">A cSeeker service</small></span></a><nav class="topnav" aria-label="Main navigation">
+<a href="how-to-book-bsl-interpreter.html">How to book</a>
+<a href="bsl-interpreter-cost.html">Interpreter costs</a>
+<a href="./#book-bsl-interpreter-guide">Services</a>
+<a href="./#uk-service-areas">Locations</a>
+<a href="./#guides">Resources</a>
+<a class="header-cta navCta" href="./#checker">Request a quote</a></nav></div></header>'''
 
 
 def replace_footer_style(text: str) -> str:
@@ -130,7 +117,7 @@ for path in pages:
     headers = header_pattern.findall(text)
     if len(headers) != 1:
         raise RuntimeError(f"Expected exactly one top header in {name}, found {len(headers)}")
-    text = header_pattern.sub(header_for(name), text, count=1)
+    text = header_pattern.sub(HEADER, text, count=1)
 
     footer_pattern = re.compile(r'<footer(?:\s[^>]*)?>.*?</footer>', re.S)
     footers = footer_pattern.findall(text)

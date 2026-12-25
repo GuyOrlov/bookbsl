@@ -32,14 +32,14 @@ jobs:
           for page in *.html; do
             if grep -q '<header class="top">' "$page"; then
               count=$((count + 1))
-              grep -q '>Guides</a><a href="bsl-interpreter-cost.html"' "$page"
-              grep -q '>Pricing</a><a href="awareness.html"' "$page"
-              grep -q '>Access preparation</a><a href="data.html"' "$page"
-              grep -q '>Data</a><a href="law.html"' "$page"
-              grep -q '>Laws</a><a class="header-cta navCta"' "$page"
-              grep -q 'desktopCtaText">Start booking' "$page"
-              grep -q 'bookbsl-header.css?v=20261004-1' "$page"
-              grep -q 'bookbsl-header.js?v=20261004-1' "$page"
+              grep -Fq 'href="how-to-book-bsl-interpreter.html">How to book</a>' "$page"
+              grep -Fq 'href="bsl-interpreter-cost.html">Interpreter costs</a>' "$page"
+              grep -Fq 'href="./#book-bsl-interpreter-guide">Services</a>' "$page"
+              grep -Fq 'href="./#uk-service-areas">Locations</a>' "$page"
+              grep -Fq 'href="./#guides">Resources</a>' "$page"
+              grep -Fq 'class="header-cta navCta" href="./#checker">Request a quote</a>' "$page"
+              grep -Fq 'bookbsl-header.css?v=20261225-1' "$page"
+              grep -Fq 'bookbsl-header.js?v=20261225-1' "$page"
               grep -q 'bookbsl-global-nav-footer-20260912' "$page"
               if grep -q 'nav-polish.js' "$page"; then
                 echo "Old nav-polish.js still present in $page"
